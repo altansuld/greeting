@@ -1,4 +1,12 @@
-# Greeting
+# Lucky Greetings 🍀🐩
+
+An animated random greeting card built with Angular 19.
+
+- **Random cards**: every card gets a random greeting (Good Luck, Congratulations, Good Morning, Thank You or Happy New Year), a random good-luck or inspiring quote and a random colour style. The first card is always "Dear Monita"; it only shows once. Tap **🎲 Another card** for a new one.
+- **Animated scene**: a girl waving with a heart balloon and a toy poodle wagging its tail. Tap the poodle to make it jump and bark.
+- **Animations**: the card flips open; confetti, hearts and sparkles; a "Celebrate" burst; and the words bounce in.
+
+Greetings and quotes live in `src/app/data/`, so it is easy to add more.
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.17.
 

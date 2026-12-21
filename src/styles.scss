@@ -1,1 +1,25 @@
-/* You can add global styles to this file, and also import other style files */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; min-height: 100%; }
+
+body {
+  font-family: 'Pacifico', cursive;
+  font-synthesis: none;
+  color: #4a2f3a;
+  background: linear-gradient(120deg, #fff1eb, #fde2f3, #e8f0ff, #fff6e0);
+  background-size: 300% 300%;
+  animation: bg-shift 18s ease-in-out infinite;
+}
+
+@keyframes bg-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

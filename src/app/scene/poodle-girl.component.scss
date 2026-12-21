@@ -1,0 +1,147 @@
+// Colours come from CSS variables set by the card theme, with sunny defaults.
+:host {
+  display: block;
+  position: relative;
+  --skin: #ffd9c2;
+  --hair: #5b3a29;
+  --fur: #f1b886;
+  --fur-dark: #dc9a62;
+  --fur-light: #f8cfa6;
+}
+
+.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+}
+
+.hint {
+  position: absolute;
+  right: 12px;
+  bottom: 6px;
+  margin: 0;
+  font-size: 0.75rem;
+  color: rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.sky-top { stop-color: var(--sky-top, #ffe8d6); }
+.sky-bottom { stop-color: var(--sky-bottom, #fff6ee); }
+.sun { fill: var(--sun, #ffd166); animation: glow 4s ease-in-out infinite; transform-origin: 340px 56px; }
+.stars { opacity: var(--stars, 0); fill: #fff; }
+.twinkle { animation: twinkle 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.cloud { fill: var(--cloud, rgba(255, 255, 255, 0.85)); }
+.c1 { animation: drift 14s ease-in-out infinite alternate; }
+.c2 { animation: drift 10s ease-in-out infinite alternate-reverse; }
+.hill.back { fill: var(--hill-back, #ffc9a9); }
+.hill.front { fill: var(--hill-front, #ffb38a); }
+.shadow { fill: rgba(0, 0, 0, 0.12); }
+
+.flower {
+  animation: sway 3s ease-in-out infinite alternate;
+  line { stroke: #4f9d69; stroke-width: 2; }
+  .petal { fill: #ff8fab; &.alt { fill: #ffd166; } }
+  .center { fill: #fff3b0; }
+}
+
+// Girl
+.skin { fill: var(--skin); }
+.hair { fill: var(--hair); }
+.limb { fill: none; stroke: var(--skin); stroke-width: 9; stroke-linecap: round; }
+.dress { fill: var(--dress, #ff6f91); }
+.collar { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; }
+.dot { fill: rgba(255, 255, 255, 0.7); }
+.shoe { fill: #7a3e48; }
+.eye { fill: #2b1d16; }
+.glint { fill: #fff; }
+.cheek { fill: #ff9aa8; opacity: 0.6; }
+.smile, .mouth { fill: none; stroke: #8a3b3b; stroke-width: 2.4; stroke-linecap: round; }
+.bow { fill: var(--bow, #ff4d79); }
+
+.girl { animation: bob 2.6s ease-in-out infinite; }
+.head { animation: tilt 5s ease-in-out infinite; transform-origin: 140px 140px; }
+.eyes { animation: blink 4.5s infinite; transform-origin: 140px 114px; }
+.wave { animation: wave 1.2s ease-in-out infinite alternate; transform-origin: 124px 156px; }
+.ponytail { animation: swing 1.3s ease-in-out infinite alternate; transform-origin: 166px 96px; }
+
+.balloon {
+  animation: float 3.4s ease-in-out infinite alternate;
+  transform-origin: 178px 200px;
+  .string { fill: none; stroke: #9a8c98; stroke-width: 1.4; }
+  .balloon-heart { fill: var(--bow, #ff4d79); }
+  .shine { fill: rgba(255, 255, 255, 0.55); }
+}
+
+// Poodle
+.fur { fill: var(--fur); }
+.fur-dark { fill: var(--fur-dark); }
+.fur-light { fill: var(--fur-light); }
+.fur-line { fill: none; stroke: var(--fur-dark); stroke-width: 5; stroke-linecap: round; }
+.nose { fill: #2b1d16; }
+.tongue { fill: #ff7b9c; }
+.collar-band { fill: #e63946; }
+.tag { fill: #ffd166; }
+
+.poodle {
+  cursor: pointer;
+  outline: none;
+  animation: hop 0.9s ease-in-out infinite;
+  transform-origin: 292px 262px;
+
+  &:focus-visible .fur { stroke: #4d96ff; stroke-width: 2; }
+  &.jump { animation: jump 1.1s cubic-bezier(0.3, 0.7, 0.4, 1); }
+}
+.tail { animation: wag 0.35s ease-in-out infinite alternate; transform-origin: 322px 222px; }
+.dog-head { animation: tilt 3s ease-in-out infinite; transform-origin: 256px 200px; }
+.ear { animation: swing 0.9s ease-in-out infinite alternate; transform-origin: 264px 180px; }
+.poodle-shadow { transform-origin: 292px 262px; &.jump { animation: shrink 1.1s ease-out; } }
+
+.woof {
+  animation: pop 0.3s ease-out;
+  transform-origin: 234px 140px;
+  rect, path { fill: #fff; }
+  rect { stroke: rgba(0, 0, 0, 0.08); }
+  text { font: 400 15px 'Pacifico', cursive; fill: #e63946; }
+}
+
+.float-heart {
+  fill: #ff4d79;
+  opacity: 0;
+  animation: rise 3.6s ease-in infinite;
+  &.d2 { animation-delay: 1.2s; fill: #ff8fab; }
+  &.d3 { animation-delay: 2.4s; }
+}
+.d2 { animation-delay: 0.8s; }
+.d3 { animation-delay: 1.6s; }
+
+@keyframes bob { 50% { transform: translateY(-3px); } }
+@keyframes tilt { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-4deg); } 60% { transform: rotate(3deg); } }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes wave { from { transform: rotate(-14deg); } to { transform: rotate(18deg); } }
+@keyframes swing { from { transform: rotate(-6deg); } to { transform: rotate(8deg); } }
+@keyframes float { from { transform: rotate(-3deg) translateY(0); } to { transform: rotate(4deg) translateY(-6px); } }
+@keyframes hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px) scaleY(1.02); } }
+@keyframes jump {
+  0% { transform: translateY(0) scaleY(1); }
+  15% { transform: translateY(0) scale(1.06, 0.9); }
+  45% { transform: translateY(-58px) rotate(-8deg); }
+  75% { transform: translateY(0) scale(1.05, 0.92); }
+  100% { transform: translateY(0); }
+}
+@keyframes shrink { 45% { transform: scale(0.55); opacity: 0.5; } }
+@keyframes wag { from { transform: rotate(-16deg); } to { transform: rotate(20deg); } }
+@keyframes pop { from { transform: scale(0); } 70% { transform: scale(1.15); } to { transform: scale(1); } }
+@keyframes rise {
+  0% { opacity: 0; transform: translateY(0) scale(0.6); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-90px) scale(1.2); }
+}
+@keyframes glow { 50% { transform: scale(1.08); } }
+@keyframes twinkle { 50% { opacity: 0.2; transform: scale(0.6); } }
+@keyframes drift { to { transform: translateX(40px); } }
+@keyframes sway { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+}

@@ -1,0 +1,12 @@
+@for (p of ambient(); track p.id) {
+  <span class="particle ambient" [class.confetti]="p.kind === 'confetti'" [class.paw]="p.kind === 'paws'"
+        [style.left.%]="p.x" [style.font-size.px]="p.size" [style.background]="p.kind === 'confetti' ? p.color : null"
+        [style.animation-delay.s]="p.delay" [style.animation-duration.s]="p.duration"
+        [style.--spin]="p.spin + 'deg'">{{ p.glyph }}</span>
+}
+@for (p of burstParticles(); track p.id) {
+  <span class="particle burst" [class.confetti]="p.kind === 'confetti'"
+        [style.font-size.px]="p.size" [style.background]="p.kind === 'confetti' ? p.color : null"
+        [style.animation-delay.s]="p.delay" [style.animation-duration.s]="p.duration"
+        [style.--dx]="p.dx + 'px'" [style.--dy]="p.dy + 'px'" [style.--spin]="p.spin + 'deg'">{{ p.glyph }}</span>
+}
