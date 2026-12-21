@@ -3,11 +3,12 @@ import { EffectId } from './data/greetings';
 import { dealCard, firstCard, openingCard } from './data/random-card';
 import { PoodleGirlComponent } from './scene/poodle-girl.component';
 import { BlossomTreeComponent } from './scene/blossom-tree.component';
+import { MusicPlayerComponent } from './music/music-player.component';
 import { EffectsLayerComponent } from './effects/effects-layer.component';
 
 @Component({
   selector: 'app-root',
-  imports: [PoodleGirlComponent, EffectsLayerComponent, BlossomTreeComponent],
+  imports: [PoodleGirlComponent, EffectsLayerComponent, BlossomTreeComponent, MusicPlayerComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })

@@ -29,6 +29,11 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "*.mp3",
+                "input": "src/app/music",
+                "output": "music"
               }
             ],
             "styles": [

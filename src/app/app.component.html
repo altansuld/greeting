@@ -1,9 +1,10 @@
 <!-- Home: a cherry blossom tree grows and blooms; it stays behind the card once opened. -->
 <app-blossom-tree [dimmed]="opened()" />
 <app-effects-layer [effects]="opened() ? effects : []" />
+<app-music-player />
 
 <button type="button" class="home" [class.leaving]="opened()" [inert]="opened()" (click)="openCard()">
-  <span class="home-title">A card for you</span>
+  <span class="home-title">My words for you</span>
   <span class="seal">Tap to open</span>
 </button>
 
